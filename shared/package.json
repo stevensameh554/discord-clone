@@ -1,0 +1,16 @@
+{
+  "name": "@discord-clone/shared",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "codegen": "graphql-codegen --config codegen.ts"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.2",
+    "@graphql-codegen/typescript": "^4.0.6",
+    "@graphql-codegen/typescript-operations": "^4.2.0",
+    "@graphql-codegen/typescript-urql": "^4.0.0",
+    "graphql": "^16.8.1",
+    "typescript": "^5.4.5"
+  }
+}

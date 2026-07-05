@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Discord Clone",
+    "slug": "discord-clone",
+    "scheme": "discordclone",
+    "version": "0.1.0",
+    "orientation": "default",
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}

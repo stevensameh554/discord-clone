@@ -1,0 +1,27 @@
+schema:
+  - ../shared/schema.graphql
+exec:
+  filename: graph/generated/generated.go
+  package: generated
+model:
+  filename: graph/model/models_gen.go
+  package: model
+resolver:
+  layout: follow-schema
+  dir: graph
+  package: graph
+autobind: []
+models:
+  ID:
+    model:
+      - github.com/99designs/gqlgen/graphql.ID
+  Server:
+    fields:
+      memberCount:
+        resolver: true
+      viewerIsOwner:
+        resolver: true
+      viewerIsMember:
+        resolver: true
+      inviteCode:
+        resolver: true

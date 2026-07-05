@@ -1,0 +1,88 @@
+type User {
+  id: ID!
+  email: String!
+  username: String!
+  createdAt: String!
+  presence: PresenceStatus!
+}
+
+type Server {
+  id: ID!
+  name: String!
+  owner: User!
+  channels: [Channel!]!
+  members: [User!]!
+  isPublic: Boolean!
+  memberCount: Int!
+  viewerIsOwner: Boolean!
+  viewerIsMember: Boolean!
+  inviteCode: String
+}
+
+type Channel {
+  id: ID!
+  serverId: ID!
+  name: String!
+  position: Int!
+  createdAt: String!
+}
+
+type Message {
+  id: ID!
+  channelId: ID!
+  author: User!
+  content: String!
+  createdAt: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type MessageConnection {
+  edges: [Message!]!
+  pageInfo: PageInfo!
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type PresenceEvent {
+  serverId: ID!
+  user: User!
+  status: PresenceStatus!
+}
+
+enum PresenceStatus {
+  ONLINE
+  OFFLINE
+}
+
+type Query {
+  me: User
+  myServers: [Server!]!
+  searchServers(query: String!): [Server!]!
+  server(id: ID!): Server!
+  channel(id: ID!): Channel!
+  messages(channelId: ID!, after: String, limit: Int = 30): MessageConnection!
+}
+
+type Mutation {
+  signUp(email: String!, username: String!, password: String!): AuthPayload!
+  signIn(email: String!, password: String!): AuthPayload!
+  createServer(name: String!, isPublic: Boolean!, channels: [String!]!): Server!
+  deleteServer(id: ID!): Boolean!
+  createChannel(serverId: ID!, name: String!): Channel!
+  deleteChannel(id: ID!): Boolean!
+  joinServer(serverId: ID!): Server!
+  joinByInvite(code: String!): Server!
+  sendMessage(channelId: ID!, content: String!): Message!
+}
+
+type Subscription {
+  messageAdded(channelId: ID!): Message!
+  presenceChanged(serverId: ID!): PresenceEvent!
+}
